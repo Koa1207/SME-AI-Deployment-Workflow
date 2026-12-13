@@ -1,6 +1,6 @@
-AI-Assisted Member Email Workflow: An AI Deployment Case Study
+<H1 AI-Assisted Member Email Workflow: An AI Deployment Case Study>
 
-Programme: Women into Frontier Tech, AI Deployment Consultant Programme (Group 14)
+Programme: Women into Frontier Tech, AI Deployment Consultant Programme 
 Period: October to December 2026
 Client: An SME event and membership organisation (anonymised)
 
