@@ -4,13 +4,13 @@ Programme: Women into Frontier Tech, AI Deployment Consultant Programme
 Period: October to December 2026
 Client: An SME event and membership organisation (anonymised)
 
-Overview
+<H2> Overview </H2>
 
 This repository contains an interactive portfolio documenting the design, build and handover of an AI-assisted member email workflow for a small and medium-sized enterprise (SME). The organisation runs a 12-month membership programme for more than 300 senior leaders, supported by a small part-time team.
 
 The project demonstrates how a small organisation can deploy generative AI responsibly. Rather than introducing a new system, the AI was integrated into the tools the client already used. Its role was limited to sorting, checking and drafting emails, leaving critical decisions to the SME.
 
-The problem
+<H2> The problem </H2>
 
 The client initially asked about adopting a new CRM. Discovery showed that the underlying problem was timing, not renewal. Routine member contact depended on staff noticing when it was due:
 
@@ -19,7 +19,7 @@ The client initially asked about adopting a new CRM. Discovery showed that the u
 * At-risk flags were only as reliable as that manual logging, so disengaged members could go unnoticed until renewal approached.
 * Seven memberships were lost during 2026.
 
-Approach
+<H2> Approach </H2>
 
 The work followed five evidence-led stages:
 
@@ -31,7 +31,7 @@ The work followed five evidence-led stages:
 
 The resulting workflow uses the client's existing Notion, Outlook and HubSpot accounts. The AI-assisted workflow sorts incoming emails, checks each member's details and drafts outgoing emails using the client’s templates. The workflow pauses and alerts the team when it encounters sensitive information, missing or contradictory details, or a step without a template. It does the same when a member has not replied after two chasers.
 
-Outcomes
+<H2> Outcomes </H2>
 
 * The client's Head of Operations accepted the workflow at the v1.0 demonstration on 1 December 2026.
 * During testing, the workflow drafted every email from the client's own templates and automatically logged it in Notion.
@@ -39,7 +39,7 @@ Outcomes
 
 
 
-What I learned
+<H2> What I learned </H2>
 
 Separate the need from the requested solution. The client's first request was a CRM, but the evidence pointed to timing, visibility and the burden of manual logging. Classifying each statement as fact, interpretation or gap prevented the design from following an untested assumption.
 
