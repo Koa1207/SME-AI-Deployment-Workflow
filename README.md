@@ -1,4 +1,4 @@
-<H1 AI-Assisted Member Email Workflow: An AI Deployment Case Study>
+<H1 AI-Assisted Member Email Workflow: An AI Deployment Case Study/H1>
 
 Programme: Women into Frontier Tech, AI Deployment Consultant Programme 
 Period: October to December 2026
