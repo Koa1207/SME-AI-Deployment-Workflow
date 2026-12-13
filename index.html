@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SME portfolio</title>
+<meta name="claude:search" content="An editorial case-study portfolio of an AI deployment project for a membership organisation, told in four chapters: discover, design, building and client handover. The page is always on a white background. Readers see a short problem, actions and results summary, open the full story with a Learn more button, switch between chapter tabs, browse a section-by-section explorer of a workflow rule set, and play an interactive diagram of the AI-assisted member email workflow, choosing scenarios to watch a request travel from trigger to send or stop. Styled like a weekly news magazine feature with a serif headline, red tab and ruled panels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a case study written like a long-read magazine feature, calm and exact
+   IDEA the weekly leader page: red tab, serif headline, ruled panels, a feature in four chapters
+   PICTURE the member email workflow drawn as one route of stations, playable by scenario
+   COLOUR white #FFFFFF ground, alice blue #F0F8FF panels, pale blue #BFD7F2 for the route, strong blue #1F5FAD for stops, the tab and labels; dark ink for text
+   TYPE Source Serif 4 600 display + Inter text
+   LAYOUT headline full width with figures on the right; route full width under it; sticky chapter tabs; chapters in two-column panels, one column on phones */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#FFFFFF;--ink:#14202e;--mute:#4a5868;--red:#1F5FAD;--sl:#BFD7F2;--on:#FFFFFF;--pan:#F0F8FF;--lav:#E3EEFA;--rule:#C9DAEE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{display:flex;align-items:center;gap:14px;padding:0 max(5vw,16px);border-bottom:1px solid var(--rule)}
+.tab{background:var(--red);color:var(--on);font:600 14px/1 Inter,sans-serif;padding:16px 14px 12px}
+.mast span{font-size:14px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.lede{font-size:18px;color:var(--mute);margin-top:18px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Source Serif 4",serif;white-space:nowrap}
+.figs small{font-size:13px;color:var(--mute);line-height:1.4;display:block;margin-top:6px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="mast"><div class="tab">Case study</div><span>Women into Frontier Tech · AI Deployment Consultant Programme · Group 14</span></header>
+<section class="band" style="padding-bottom:20px"><div class="wrap hero">
+ <div>
+  <h1>The SME did not have a renewal problem; it had a timing problem.</h1>
+  <p class="lede">This case study explains how I helped an SME event organisation track its members more efficiently and reduce manual logging by designing an AI-assisted member email workflow.</p>
+ </div>
+ <div class="figs">
+  <div><b>7</b><small>memberships lost during 2026</small></div>
+  <div><b>25 hrs</b><small>of team time each week spent chasing and logging</small></div>
+  <div><b>300+</b><small>non-executive and C-suite members in housing and local government</small></div>
+  <div><b>£0</b><small>spent on a new CRM, avoiding a HubSpot upgrade of about £700 a month</small></div>
+ </div>
+</div></section>
+
+<style>
+.route{background:var(--pan);border-block:1px solid var(--rule)}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.rhead h2{font-size:clamp(24px,2.6vw,32px)}
+.sc{display:flex;flex-wrap:wrap;gap:8px}
+.sc button{font:500 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+.sc button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:34px;height:4px;background:var(--rule)}
+.st{position:relative;padding-right:12px;opacity:.38;transition:opacity .35s}
+.st .dot{width:72px;height:72px;border-radius:50%;background:var(--bg);border:4px solid var(--rule);display:grid;place-items:center;font:600 22px/1 "Source Serif 4",serif;position:relative;transition:border-color .35s,background .35s,color .35s}
+.st .who{font-size:13px;color:var(--mute);margin-top:12px}
+.st h3{font-size:19px;margin:2px 0 4px}
+.st p{font-size:14px;color:var(--mute);margin:0}
+.st.on{opacity:1}
+.st.on .dot{border-color:var(--sl);background:var(--sl);color:var(--ink)}
+.st.now .dot{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 40%,transparent)}
+.st.stop .dot{border-color:var(--red);background:var(--red);color:var(--on)}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.verdict{font:600 22px/1.2 "Source Serif 4",serif}
+.verdict{padding-left:14px;border-left:6px solid var(--sl)}.verdict.r{border-color:var(--red)}
+.out p{margin:0;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:720px){.track{grid-template-columns:minmax(0,1fr);gap:14px}.track::before{left:34px;right:auto;width:4px;top:0;bottom:0;height:auto}.st{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:16px;padding:0}.st .dot{grid-row:span 3}.st .who{margin-top:4px}.out{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band route" aria-labelledby="rt"><div class="wrap">
+ <div class="rhead">
+  <div><h2 id="rt">What we built: an AI-assisted member email workflow</h2><p style="margin:8px 0 0;color:var(--mute)">Claude, Anthropic's AI model, sorts, checks and drafts each email; Notion and Outlook record and send it; people make every decision. Select a situation to follow it through the workflow.</p></div>
+  <div class="sc" id="sc" role="group" aria-label="Scenarios"></div>
+ </div>
+ <div class="track" id="track"></div>
+ <div class="out" aria-live="polite"><div class="verdict" id="vd"></div><p id="vx"></p></div>
+ <p class="note">The workflow was built and tested using fictional, anonymised member records only; these scenarios are illustrative.</p>
+</div></section>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#A9C6E8;border:1px solid #A9C6E8}
+.sum>div{background:var(--bg);padding:clamp(18px,2.4vw,28px)}
+.sum h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+.sum .n{display:inline-block;font:600 14px/1 Inter,sans-serif;background:var(--red);color:var(--on);padding:5px 9px;margin-bottom:12px}
+.sum ul{margin:0;padding-left:18px;font-size:15px}
+.sum li{margin-bottom:8px}
+.sum p{font-size:15px}
+.more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding:22px clamp(18px,2.4vw,28px);background:var(--pan);border:1px solid #A9C6E8}
+.more p{margin:0;font-size:16px}
+.morebtn{font:600 16px/1 Inter,sans-serif;min-height:48px;padding:0 22px;background:var(--red);color:var(--on);border:0;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.morebtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.morebtn i{display:inline-block;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.morebtn[aria-expanded=true] i{transform:rotate(-135deg) translateY(-1px)}
+@media(max-width:760px){.sum{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="sumh"><div class="wrap">
+ <h2 id="sumh" style="font-size:clamp(26px,3vw,36px);margin-bottom:22px">The project in brief</h2>
+ <div class="sum">
+  <div><span class="n">The problem</span><h3>Member contact relied on memory</h3>
+   <p>The SME runs a 12-month membership programme for more than 300 senior leaders, supported by a small part-time team.</p>
+   <ul><li>Check-ins, chasers and renewal emails were written individually in Outlook.</li><li>Every send and reply was logged in Notion by hand; chasing and logging took about 25 hours a week.</li><li>At-risk flags were only as reliable as that logging, so disengaged members could go unnoticed until renewal approached.</li><li>Seven memberships were lost in 2026, and the client wished to avoid a new CRM or any additional software spend.</li></ul></div>
+  <div><span class="n">What I did</span><h3>Five stages, evidence first</h3>
+   <ul><li><b>Discover:</b> led the discovery call, classified every claim as fact, interpretation or gap, and showed that the underlying need was timely prompts rather than a new CRM.</li><li><b>Design:</b> mapped the membership year, identified six conflicts in the client's own documents and resolved them through 20 confirmation questions.</li><li><b>Build:</b> scoped four workflows across 27 manual steps, wrote a 16-page rule set in which every rule is sourced, and packaged it as a Claude skill with clear stop rules.</li><li><b>Test:</b> ran the final skill on 22 fictional members and about 35 test emails, twice each weekday, checking every run against the expected result.</li><li><b>Handover:</b> produced a set-up guide, two run modes, a fallback plan and a list of decisions that remain with the client.</li></ul></div>
+  <div><span class="n">The results</span><h3>Accepted, tested and ready for trial</h3>
+   <ul><li>The Head of Operations accepted the workflow at the v1.0 demonstration on 1 December 2026.</li><li>In testing, every email was prepared from the SME's own templates and logged in Notion automatically, with a person checking every draft.</li><li>The workflow uses tools the SME already pays for, avoiding a HubSpot upgrade of about £700 a month.</li></ul>
+   <p class="note" style="margin:10px 0 0">Time savings have not yet been measured; the SME's own trial is the next step.</p></div>
+ </div>
+ <div class="more"><p>Read the full account, phase by phase.</p><button type="button" class="morebtn" id="morebtn" aria-expanded="false" aria-controls="moreall">Learn more <i aria-hidden="true"></i></button></div>
+</div></section>
+<div id="moreall" hidden>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;overflow-x:auto;padding-inline:max(5vw,16px);gap:4px}
+.tabs a{flex:none;display:block;padding:16px 14px 13px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+.tabs a small{display:block;font-size:13px;font-weight:400}
+.tabs a[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.ch[hidden]{display:none}
+.chh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);padding-bottom:24px;border-bottom:2px solid var(--ink);margin-bottom:32px}
+.chh h2{font-size:clamp(30px,4vw,46px)}
+.chh .k{display:inline-block;font-size:14px;color:var(--on);background:var(--red);font-weight:600;padding:4px 10px;margin-bottom:12px}
+.chh p{font-size:17px;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);margin-bottom:40px}
+.blk h3{font-size:24px;margin-bottom:14px}
+.blk{margin-bottom:40px}
+.panel{background:var(--pan);padding:22px}
+ul.r{list-style:none;padding:0;margin:0}
+ul.r li{padding:10px 0;border-top:1px solid var(--rule)}
+ul.r li:last-child{border-bottom:1px solid var(--rule)}
+ul.r b{font-weight:600}
+blockquote{margin:0;font:600 clamp(24px,3vw,34px)/1.2 "Source Serif 4",serif;padding-left:20px;border-left:4px solid var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+.refl{background:var(--sl);color:var(--ink);padding:28px}
+.refl h3{font-size:22px;margin-bottom:10px}
+.refl p{margin:0;max-width:80ch}
+@media(max-width:760px){.chh,.two{grid-template-columns:minmax(0,1fr)}}
+.ch>:not(.chh):not(.part):not(style){border:1px solid #A9C6E8;padding:clamp(18px,2.6vw,30px);margin:0 0 28px}
+.ch>.refl{border-color:var(--sl)}
+.ch>.blk>h3,.ch>.two h3{margin-top:0}
+.ch>.blk>p:last-child,.ch>.blk>.note:last-child{margin-bottom:0}
+.chh{border:1px solid #A9C6E8;border-top:4px solid var(--red);padding:clamp(18px,2.6vw,30px)}
+.part{margin-top:44px!important}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;font-size:13px;color:var(--mute)}}
+</style>
+<nav class="tabs" role="tablist" aria-label="Chapters" id="tabs">
+ <a href="#discover" role="tab" id="t-discover" aria-controls="discover">Discover<small>26 Oct – 4 Nov</small></a>
+ <a href="#design" role="tab" id="t-design" aria-controls="design">Design<small>6 – 10 Nov</small></a>
+ <a href="#building" role="tab" id="t-building" aria-controls="building">Building<small>11 Nov – 9 Dec</small></a>
+ <a href="#handover" role="tab" id="t-handover" aria-controls="handover">Client handover<small>5 December</small></a>
+</nav>
+
+<main class="band"><div class="wrap">
+
+<section class="ch" id="discover" role="tabpanel" aria-labelledby="t-discover">
+ <div class="chh"><div><div class="k">Chapter 1 · Discover</div><h2>Separating the need from the requested solution</h2></div>
+ <p>The SME initially asked about a CRM. Before recommending any tool, I sought to understand the 12-month member journey, how the team kept members engaged and where its time was actually spent. I led the discovery call with the Head of Operations on 26 October, wrote it up as the Discovery Notes deck and fed the findings into the group's Initial AI Opportunity Snapshot.</p></div>
+ <div class="two">
+  <div><blockquote>Renewal is not the problem. The team is not prompted in time to contact members and identify who is at risk.</blockquote><p style="margin-top:14px;color:var(--mute);font-size:14px">The Head of Operations' framing of the problem, discovery call, 26 October</p></div>
+  <div class="panel"><h3 style="font-size:20px;margin-bottom:10px">How we kept the evidence honest</h3><p style="margin:0">We set up a Claude project as the team's evidence base and classified every client statement as <b>verified fact</b>, <b>interpretation</b> or <b>gap</b>. Each claim in the Snapshot cited its source, and anything unconfirmed was marked "to check".</p></div>
+ </div>
+ <div class="blk"><h3>Seven pain points, and what the team wanted instead</h3><div class="scroll"><table class="stack"><thead><tr><th>Pain point</th><th>Today</th><th>What they wanted</th></tr></thead><tbody id="pain"></tbody></table></div></div>
+ <div class="two">
+  <div class="blk" style="margin:0"><h3>The member year, as described to us</h3><ul class="r" id="journey"></ul></div>
+  <div class="blk" style="margin:0"><h3>Open questions, later answered</h3><ul class="r" id="qa"></ul></div>
+ </div>
+ <div class="refl" style="margin-top:40px"><h3>What I took from it</h3><p>Classifying every statement as fact, interpretation or gap prevented us from designing around the client's first idea. A CRM was a proposed solution; the underlying needs were timely prompts, shared visibility and less manual logging. We also set the data rules on day one: sample or anonymised data only, and the narrowest access possible.</p></div>
+</section>
+
+<section class="ch" id="design" role="tabpanel" aria-labelledby="t-design" hidden>
+ <div class="chh"><div><div class="k">Chapter 2 · Design</div><h2>Mapping the year and resolving every conflict</h2></div>
+ <p>On 6 November the SME shared its Nurture Playbook, Systems Map and annual cadence. I traced every step, owner and rule to its source, marked conflicts and gaps, drafted Process Map Draft 1 and wrote 20 confirmation questions, each framed as "this is what we understood, from this source; is it correct?" We took these questions to the client call on 10 November.</p></div>
+ <div class="blk"><h3>Each member's year runs from their Last Renewed date</h3><div id="year"></div></div>
+ <div class="two">
+  <div><h3 style="font-size:24px;margin-bottom:14px">Six conflicts I identified</h3><ul class="r" id="conf"></ul></div>
+  <div class="panel"><h3 style="font-size:24px;margin-bottom:14px">Decided on the 10 November call</h3><ul class="r" id="dec"></ul></div>
+ </div>
+ <div class="blk"><h3>Who does what</h3><div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>In the process</th></tr></thead><tbody id="ppl"></tbody></table></div></div>
+ <div class="refl"><h3>What I took from it</h3><p>Framing each question around our understanding and its source made the client call quick and precise. Several conflicts, such as whether Q4 is a call or an email, would otherwise have been built in as silent assumptions. The principle that emerged from this phase held to the end: the AI suggests; people decide.</p></div>
+</section>
+
+<section class="ch" id="building" role="tabpanel" aria-labelledby="t-building" hidden>
+ <div class="chh"><div><div class="k">Chapter 3 · Building</div><h2>Writing rules precise enough that the AI has nothing to guess</h2></div>
+ <p>The build took shape in two documents before any tool was switched on. The first, the Scoping the Build workbook, set out what the first version must and must not do, what "finished" looks like, and the whole process written out by hand. The second, the Workflow Rule Set, turned that scope into rules precise enough for Claude to follow, packaged as a Claude skill.</p></div>
+
+ <style>
+ .rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3.5vw,48px);margin-bottom:28px}
+ .cover{background:var(--red);color:var(--on);padding:24px;display:flex;flex-direction:column;gap:18px}
+ .cover h4{font:600 26px/1.1 "Source Serif 4",serif;margin:0}
+ .cover dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:14px}
+ .cover dt{opacity:.8}.cover dd{margin:0;font-weight:600}
+ .tal{display:grid;gap:10px}
+ .tal div{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+ .tal i{display:block;height:14px;background:var(--sl)}
+ .tal b{text-align:right;font-variant-numeric:tabular-nums}
+ .secs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+ .secs button{font:600 15px/1 Inter,sans-serif;min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+ .secs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+ .secs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+ .sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);background:var(--pan);padding:24px;min-height:260px}
+ .sec h4{font:600 24px/1.15 "Source Serif 4",serif;margin:0 0 10px}
+ .sec .tag{display:inline-block;font-size:13px;font-weight:600;background:var(--sl);padding:3px 8px;margin-bottom:8px}
+ .tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+ .tpl>div{background:var(--bg);padding:18px}
+ .tpl h4{font:600 19px/1.2 "Source Serif 4",serif;margin:0 0 4px}
+ .tpl p{font-size:14px;color:var(--mute);margin:0 0 10px}
+ .tpl ul{margin:0;padding-left:18px;font-size:14px}
+ .tpl li{margin-bottom:4px}
+ @media(max-width:760px){.rs,.sec{grid-template-columns:minmax(0,1fr)}.tpl{grid-template-columns:minmax(0,1fr)}.tal div{grid-template-columns:9em minmax(0,1fr) 3em}}
+ </style>
+
+ <style>
+ .part{display:flex;align-items:baseline;gap:14px;border-top:2px solid var(--ink);padding-top:14px;margin:8px 0 26px}
+ .part span{font:600 15px/1 Inter,sans-serif;background:var(--sl);padding:6px 10px;flex:none}
+ .part h3{font-size:clamp(26px,3vw,36px)}
+ .steps6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);counter-reset:n}
+ .steps6 div{background:var(--bg);padding:14px;font-size:14px}
+ .steps6 b{display:block;font:600 17px/1.2 "Source Serif 4",serif;margin-bottom:4px}
+ .steps6 b::before{counter-increment:n;content:counter(n) " ";color:var(--red)}
+ .wfb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ .wfb button{font:500 15px/1.25 Inter,sans-serif;min-height:52px;padding:8px 12px;text-align:left;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+ .wfb button b{font-weight:700;margin-right:6px}
+ .wfb button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+ .wfb button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+ .wfm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--pan);padding:16px 18px;font-size:14px}
+ .wfm b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+ .wfs{list-style:none;padding:0;margin:0}
+ .wfs li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+ .wfs .id{font:600 20px/1 "Source Serif 4",serif;color:var(--red)}
+ .wfs .stop{color:var(--mute);font-size:14px}
+ .wfs .stop b{color:var(--ink)}
+ .rv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--red);border:2px solid var(--red)}
+ .rv div{background:var(--bg);padding:14px;font-size:14px}
+ .rv b{display:block;font:600 19px/1.2 "Source Serif 4",serif;margin-bottom:4px}
+ ul.ok{list-style:none;padding:0;margin:0}
+ ul.ok li{padding:8px 0 8px 28px;border-top:1px solid var(--rule);position:relative}
+ ul.ok li::before{content:"";position:absolute;left:4px;top:14px;width:10px;height:5px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+ @media(max-width:900px){.steps6{grid-template-columns:repeat(3,minmax(0,1fr))}.wfb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:600px){.steps6,.rv,.wfm{grid-template-columns:minmax(0,1fr)}.wfs li{grid-template-columns:3em minmax(0,1fr)}.wfs .stop{grid-column:2}}
+ </style>
+ <div class="part"><span>Part 1</span><h3>Scoping the Build: the workflow written out by hand</h3></div>
+ <div class="blk rs">
+  <div class="cover">
+   <h4>Scoping the Build workbook</h4>
+   <dl><dt>Stage</dt><dd>Week 3, design and build</dd><dt>Versions</dt><dd>v2 to v5, 11 to 12 Nov</dd><dt>Length</dt><dd>14 pages, 7 sections</dd><dt>Workflows</dt><dd>4, written as 27 steps</dd><dt>Client decision</dt><dd>Confirmed by the Head of Operations, 10 Nov</dd></dl>
+  </div>
+  <div>
+   <p>The workbook translated the SME's decision into a scope and a manual workflow before any tool was introduced. The principle behind the exercise is simple: if you cannot write down the steps a person would follow, you do not yet understand the process.</p>
+   <p><b>The problem, without mentioning AI.</b> Routine member contact depends on people noticing that it is due. Touchpoints, chasers and renewal reminders are written individually in Outlook, and every send and reply is logged in Notion by hand. As a result, the team is not prompted in time, and the at-risk flags are only as reliable as the logging behind them.</p>
+   <p style="margin:0"><b>The evidence.</b> Seven memberships were lost in 2026; about 25 hours a week were spent chasing and logging; emails were written individually; and alerts relied on hand-logged chases. The Head of Operations approved the four categories for automation on the 10 November call.</p>
+  </div>
+ </div>
+ <div class="two">
+  <div class="panel"><h3 style="font-size:22px;margin-bottom:12px">What the first version must do</h3><ul class="r" id="in"></ul></div>
+  <div><h3 style="font-size:22px;margin-bottom:12px">Deliberately left out</h3><ul class="r" id="out"></ul></div>
+ </div>
+ <div class="blk"><h3>What "finished" looks like, in observable terms</h3><p>When run on anonymised records in a Notion test area, sending only to the SME's own test address, the first version passes if:</p><div class="two" style="margin:0"><ul class="ok" id="done1"></ul><ul class="ok" id="done2"></ul></div><p class="note">The pass mark has yet to be agreed with the Head of Operations.</p></div>
+ <div class="blk"><h3>Every category follows the same six steps</h3><div class="steps6" id="six"></div></div>
+ <div class="blk"><h3>Then each category gets its own workflow</h3><p>I divided the manual workflow by email category. Each step records its input, action, output, stop rule and the point at which a person decides. Select a workflow to view its steps.</p>
+  <div class="wfb" id="wfb" role="group" aria-label="Workflows"></div>
+  <div class="wfm" id="wfm"></div>
+  <ul class="wfs" id="wfs" aria-live="polite"></ul>
+ </div>
+ <div class="blk"><h3>The human review point: four options, every time</h3><p>A person takes over when a draft is ready and whenever a flag is raised: missing or wrong details, no matching category, sensitive details, any record change, two unanswered attempts, a value or cost concern, a contact change or a renewal decision.</p><div class="rv"><div><b>Confirm</b>Approve and send.</div><div><b>Change</b>Edit, then check again.</div><div><b>Reject</b>Do not send; revise the draft.</div><div><b>Escalate</b>To the Head of Operations, then the Managing Director.</div></div></div>
+ <div class="two">
+  <div><h3 style="font-size:24px;margin-bottom:14px">Where AI may help</h3><ul class="r" id="aih"></ul></div>
+  <div class="panel"><h3 style="font-size:22px;margin-bottom:12px">What a person must still do</h3><ul class="r" id="pmd"></ul></div>
+ </div>
+ <div class="blk panel"><h3 style="font-size:22px;margin-bottom:10px">Before we could build</h3><p style="margin:0">The workbook closed by listing what still needed to be agreed: the chaser count, whether renewals start with a person check, when review can move to automatic sending, how sensitive details are anonymised, whether record changes wait for approval, which Notion fields are core, and the at-risk rule. UK GDPR compliance was the main barrier to testing, so anonymised data, a Notion test area and a signed confidentiality agreement had to be in place first. These decisions became the inputs to the rule set.</p></div>
+
+ <div class="part"><span>Part 2</span><h3>The Workflow Rule Set: every decision, labelled and sourced</h3></div>
+ <div class="blk">
+  <h3>The Workflow Rule Set, v0.4</h3>
+  <div class="rs">
+   <div class="cover">
+    <h4>Workflow Rule Set: SME client</h4>
+    <dl><dt>Prepared by</dt><dd>Karel-Oceane</dd><dt>Version</dt><dd>v0.4, template set and Skill v2</dd><dt>Date</dt><dd>9 December 2026</dd><dt>Length</dt><dd>16 pages, 11 sections</dd><dt>Open questions</dt><dd>31 for the SME, 7 new in v0.4</dd></dl>
+   </div>
+   <div>
+    <p>The rule set acts as the contract between the SME and the workflow. It describes the business process rather than the AI tool and, for each part, answers five questions: what counts, what does not, what can be suggested, where a person must decide, and when everything stops.</p>
+    <p>Every rule carries a label and a source, so nothing is left to guesswork. A rule is <b>supported</b> when it is stated in the SME's own files; it <b>needs client confirmation</b> when the files conflict or are silent; and it is an <b>assumption</b> when it is a working convention our team set for the SME to accept or change. Rules involving personal or commercial data are marked <b>sensitive</b>.</p>
+    <div class="tal" id="tal" aria-label="Labels used across the rule set"></div>
+    <p class="note" style="margin-top:10px">Counts are taken from the labels in the v0.4 document, including its key and headings.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="blk">
+  <h3>Inside the rule set, section by section</h3>
+  <div class="secs" id="secs" role="group" aria-label="Rule set sections"></div>
+  <div class="sec" id="sec" aria-live="polite"></div>
+ </div>
+
+ <div class="blk">
+  <h3>What changed in v0.4: the client's templates arrived</h3>
+  <p>The Head of Operations' Notion template set arrived on 17 November. I mapped every category and step to its exact template, identified the steps that still lack a template, and checked each template against its own "Before sending" checklist.</p>
+  <div class="tpl" id="tpl"></div>
+ </div>
+
+ <div class="blk"><h3>Five reasons the workflow stops and alerts the Head of Operations</h3><style>ol.stops{margin:0;padding-left:1.6em;font-size:16px}ol.stops li{padding:8px 0 8px 6px;border-bottom:1px solid var(--rule)}ol.stops li::marker{font:600 18px "Source Serif 4",serif;color:var(--red)}ol.stops b{font-weight:600}</style><ol class="stops" id="stops"></ol><p style="margin-top:12px;color:var(--mute);font-size:14px">Core details checked on every draft: name, organisation, email, dates and owner, plus the fee for renewals.</p></div>
+ <div class="blk"><h3>The Results Sheet keeps Claude’s suggestions apart from people’s decisions</h3><div id="sheet" style="display:flex;height:56px;font-size:13px;font-weight:600"></div><div id="sheetk" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;margin-top:14px;font-size:14px"></div></div>
+ <div class="two">
+  <div><h3 style="font-size:24px;margin-bottom:14px">How the build evolved</h3><ul class="r" id="ver"></ul></div>
+  <div class="panel"><h3 style="font-size:22px;margin-bottom:12px">How we tested it</h3><ul class="r" id="test"></ul></div>
+ </div>
+ <div class="refl"><h3>What I took from it</h3><p>The hardest part was not the AI itself. Whenever the skill would otherwise have had to guess, the right fix was a new stop rule or a question for the SME, not a cleverer prompt.</p></div>
+</section>
+
+<section class="ch" id="handover" role="tabpanel" aria-labelledby="t-handover" hidden>
+ <div class="chh"><div><div class="k">Chapter 4 · Client handover</div><h2>Handing over a tested skill, with clarity on what remains to be agreed</h2></div>
+ <p>The Client Workflow Handover document, dated 5 December 2026 and sent to the Head of Operations for review, draws the earlier work together into a single recommendation: a membership email workflow, delivered as a Claude skill that the SME connects to its own Outlook, Notion and HubSpot. The Head of Operations accepted the overall workflow at the v1.0 demonstration on 1 December.</p></div>
+
+ <style>
+ .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+ .tl li{background:var(--bg);padding:16px}
+ .tl time{display:block;font:600 20px/1.1 "Source Serif 4",serif;color:var(--red);margin-bottom:6px;white-space:nowrap}
+ .tl li p{font-size:14px;margin:0}
+ .mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ .mode button{font:600 15px/1.2 Inter,sans-serif;min-height:48px;padding:8px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+ .mode button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+ .mode button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+ .modeout{background:var(--pan);padding:18px;font-size:15px}
+ .modeout p{margin:0 0 8px}
+ .yr2{list-style:none;margin:0;padding:0}
+ .yr2 li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+ .yr2 b{font:600 17px/1.3 "Source Serif 4",serif}
+ .ladder{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+ .ladder li{background:var(--sl);padding:10px 14px;font-size:14px;position:relative}
+ .ladder li.p{background:var(--red);color:var(--on)}
+ .getr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+ .getr>div{background:var(--bg);padding:18px}
+ .getr h4{font:600 19px/1.2 "Source Serif 4",serif;margin:0 0 8px}
+ .getr ul{margin:0;padding-left:18px;font-size:14px}.getr li{margin-bottom:6px}
+ @media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:600px){.tl,.getr,.mode{grid-template-columns:minmax(0,1fr)}.yr2 li{grid-template-columns:minmax(0,1fr);gap:2px}}
+ </style>
+
+ <div class="blk rs">
+  <div class="cover">
+   <h4>Client Workflow Handover</h4>
+   <dl><dt>Date</dt><dd>5 December 2026</dd><dt>For</dt><dd>Head of Operations</dd><dt>Status</dt><dd>For client review</dd><dt>Skill</dt><dd>membership-email-workflow, v2.0</dd><dt>Runs</dt><dd>Twice each weekday, 8:43am and 3:43pm</dd></dl>
+  </div>
+  <div>
+   <p><b>The recommendation.</b> Twice each weekday, Claude logs new emails from the membership inbox in Notion, checks what is due in each member's year and prepares the appropriate email from the SME's own templates, filling in only the name and organisation and never altering the wording. Initially, a person checks every draft before it is sent from the shared membership inbox, and every email is logged in Notion.</p>
+   <p style="margin:0"><b>Why it suits the SME.</b> It uses tools the organisation already pays for: Notion remains the record, Outlook sends each email with the sender's own signature, and HubSpot stores attachments, to which emails link. Neither a new CRM nor a £700-a-month HubSpot upgrade is required. Relationships remain with people: the Head of Operations still calls members who go quiet, and the Managing Director leads renewals.</p>
+  </div>
+ </div>
+
+ <div class="blk"><h3>From test data to an accepted demo</h3><p>All testing used fictional data only, in a Notion staging area with a test inbox.</p><ol class="tl" id="tl"></ol></div>
+
+ <div class="blk"><h3>What happens on every run</h3><div class="two" style="margin:0"><ol class="stops" id="run1"></ol><ol class="stops" id="run2" start="6"></ol></div></div>
+
+ <div class="two">
+  <div><h3 style="font-size:24px;margin-bottom:14px">The member's year, as handed over</h3><ul class="yr2" id="yr2"></ul><p class="note">Two check-in calls a year: the onboarding or Q1 call, and the Q3 call. No renewal emails are drafted until the renewal templates are in Notion.</p></div>
+  <div><h3 style="font-size:24px;margin-bottom:14px">When a member does not reply</h3><ul class="ladder" id="ladder"></ul><p style="margin-top:14px;font-size:15px">Replying or booking a call stops the chasers. Q2 and Q4 are updates without follow-ups; for Q3, the Head of Operations is alerted after one follow-up.</p></div>
+ </div>
+
+ <div class="blk"><h3>Two run modes: trust is earned one template at a time</h3><p>The skill starts in "Drafts only" mode, and the team can switch off any email type with a single setting in Notion.</p>
+  <div class="mode" id="mode" role="group" aria-label="Run mode"><button type="button" id="m0" data-i="0">Drafts only (the starting mode)</button><button type="button" id="m1" data-i="1">Send when clean (once the team trusts the drafts)</button></div>
+  <div class="modeout" id="modeout" aria-live="polite"></div>
+ </div>
+
+ <div class="two">
+  <div><h3 style="font-size:24px;margin-bottom:14px">Setting it up before the first run</h3><ol class="stops" id="setup"></ol></div>
+  <div class="panel"><h3 style="font-size:22px;margin-bottom:12px">What it never does</h3><ul class="r" id="guard"></ul></div>
+ </div>
+
+ <div class="two">
+  <div><h3 style="font-size:24px;margin-bottom:14px">Who owns what</h3><ul class="r" id="own"></ul></div>
+  <div class="panel"><h3 style="font-size:22px;margin-bottom:12px">If the workflow is unavailable</h3><p style="margin:0">The manual process in the Nurture Playbook continues: the Membership Coordinator reviews Notion each Monday for touchpoints marked Due Now and sends emails from the membership inbox. A failed send is never retried; it is flagged for a person. Who owns the twice-daily run, and whom to contact if it stops, is still to be confirmed.</p></div>
+ </div>
+
+ <div class="blk"><h3>Getting ready to go live</h3><div class="getr" id="getr"></div></div>
+
+ <div class="blk"><h3>Costs to confirm</h3><div class="scroll"><table class="stack"><thead><tr><th>Cost or resource</th><th>What needs confirming</th></tr></thead><tbody id="cost"></tbody></table></div></div>
+
+ <div class="blk"><h3>Decisions the SME still needs to make</h3><p style="color:var(--mute)">Tick each item as the SME responds. Ticks are saved in this browser only.</p><ul class="r" id="todo"></ul></div>
+
+ <div class="two">
+  <div><h3 style="font-size:24px;margin-bottom:14px">Alternatives we weighed</h3><ul class="r" id="alt"></ul></div>
+  <div class="panel"><h3 style="font-size:22px;margin-bottom:12px">Recommended next steps</h3><ol class="stops" id="nextsteps"></ol></div>
+ </div>
+
+ <div class="blk"><h3>What could come next</h3><ul class="r" id="next"></ul></div>
+
+ <div class="refl"><h3>What I learned</h3><p>The SME already had the essential pieces: well-written templates, a clear playbook and Notion as its record. The workflow connects them, so that the right email is prepared at the right time, checked where necessary and logged without manual entry. A good handover is honest about what remains open, and trust in automation is earned one template at a time.</p></div>
+</section>
+
+</div></main>
+</div>
+
+<style>
+footer{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:#1F5FAD;flex:none}
+.chk.done span{text-decoration:line-through;color:var(--mute)}
+.yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.yr div{padding:10px 8px;min-height:120px;font-size:14px}
+.yr b{display:block;font:600 18px/1.2 "Source Serif 4",serif;margin-bottom:4px}
+.yr .m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);margin-bottom:6px}
+@media(max-width:720px){.yr{grid-template-columns:minmax(0,1fr)}.yr div{grid-column:auto!important;min-height:0}}
+</style>
+<footer class="band"><div class="wrap"><span>SME client · AI deployment portfolio · October – December 2026</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const li=(a)=>a.map(x=>`<li>${x}</li>`).join('');
+const S=[
+ {n:'1',who:'Notion',h:'Trigger reached',p:'A date or status falls due, or an email arrives.'},
+ {n:'2',who:'Claude',h:'Sorts it',p:'Matches the member and assigns one of five categories.'},
+ {n:'3',who:'Claude',h:'Checks details',p:'Checks the name, organisation, email, dates, owner and fee.'},
+ {n:'4',who:'Claude',h:'Drafts',p:'Completes the exact SME template without altering its wording.'},
+ {n:'5',who:'A person',h:'Checks the draft',p:'Confirms, changes, rejects or escalates the draft.'},
+ {n:'6',who:'Outlook + Notion',h:'Sent and logged',p:'Sent from the membership inbox, with a follow-up date set.'}];
+const SC=[
+ {b:'Quarterly check-ins Q1–Q4',path:[0,1,2,3,4,5],stop:-1,v:'Due on time, checked, sent and logged',x:'The membership year follows a fixed cycle: the Q1 Renewal check-in (sent once the Managing Director’s renewal email has been logged), the Q2 Email check-in, the Q3 Membership check-in and the Q4 Email check-in, which a person checks against the renewal outreach. Claude completes the exact template, a person confirms it, and Notion logs the send with a follow-up date. No one has to remember that a check-in is due.'},
+ {b:'Onboarding process',path:[0,1,2,3,4,5],stop:-1,v:'New member welcomed, checked, sent and logged',x:'A new-member email arrives in the membership inbox and is logged against the member’s record in Notion. Claude places the member on the new-member track and completes the New Member Onboarding template, which invites them to book a 30-minute onboarding call. A person confirms the draft before it is sent. This path was demonstrated successfully on 1 December.'},
+ {b:'Sensitive information detected',path:[0,1,2],stop:2,v:'Stopped: sensitive information, a person alerted',x:'An email or record contains sensitive information, such as health or financial difficulties, a complaint, payment or bank details, or a postal address. The workflow stops for that member, never copies or quotes the details, and alerts a person, who reviews the original email in Outlook.'},
+ {b:'Two chasers, no reply',path:[0,1,2,3,4],stop:4,v:'Stopped after two chasers: the Head of Operations calls',x:'If there is no reply or booking five working days after the email, Follow-up 1 is sent; if there is still no response a week later, Follow-up 2 is sent. The workflow then sends nothing further. The Head of Operations is alerted, telephones the member and logs the call in Notion. If the call goes unanswered, the call follow-up email is sent and the team agrees the next steps.'}];
+let cur=0,timer=null;
+$('track').innerHTML=S.map((s,i)=>`<div class="st" id="s${i}"><div class="dot">${s.n}</div><div class="who">${s.who}</div><h3>${s.h}</h3><p>${s.p}</p></div>`).join('');
+$('sc').innerHTML=SC.map((s,i)=>`<button type="button" id="b${i}" data-i="${i}">${s.b}</button>`).join('');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(i){
+ cur=i;clearInterval(timer);
+ SC.forEach((_,k)=>$('b'+k).setAttribute('aria-pressed',k===i));
+ const sc=SC[i];
+ S.forEach((_,k)=>{$('s'+k).className='st'});
+ const vd=$('vd');vd.textContent=sc.v;vd.className='verdict '+(sc.stop<0?'g':'r');$('vx').textContent=sc.x;
+ const light=k=>{const el=$('s'+sc.path[k]);el.classList.add('on');if(sc.path[k]===sc.stop)el.classList.add('stop');document.querySelectorAll('.st.now').forEach(e=>e.classList.remove('now'));el.classList.add('now')};
+ if(still){sc.path.forEach((_,k)=>light(k));return}
+ let k=0;light(k++);
+ timer=setInterval(()=>{if(k>=sc.path.length){clearInterval(timer);return}light(k++)},420);
+}
+$('sc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.i)});
+play(0);
+
+$('pain').innerHTML=[
+ ['No proper CRM','Emails not logged centrally or in Notion','Email from one place that syncs with Notion'],
+ ['Manual email work','Catch-ups and follow-ups written by hand','Templates, checked before sending'],
+ ['No team visibility','No view of what was sent, or to whom','A shared view of follow-ups'],
+ ['Late or missing alerts','Nothing prompts the team in time','Flags on who is drifting'],
+ ['Manual chasing logs','Every chase noted in Notion by hand','At-risk flags that stay accurate'],
+ ['Scheduling overhead','Booking catch-ups requires extensive chasing','Not specified'],
+ ['Data integrity','Wrong names, checked in Excel','AI could flag issues']
+].map(r=>`<tr><td data-l="Pain point"><b>${r[0]}</b></td><td data-l="Today">${r[1]}</td><td data-l="Wanted">${r[2]}</td></tr>`).join('');
+$('journey').innerHTML=li(['<b>Onboarding.</b> Establish what the member wants from the year.','<b>Quarterly catch-ups.</b> 30-minute calls: schedule, chase, note, follow up.','<b>Engagement tracking.</b> Chases logged by hand; Notion flags who is at risk.','<b>Escalation catch-up.</b> An additional call when a member begins to disengage.','<b>Membership summary.</b> In months 10–11, engagement data is compiled into a deck.','<b>Renewal.</b> At year end, led by the Managing Director.']);
+$('qa').innerHTML=li(['<b>£700 CRM threshold: monthly or yearly?</b> Monthly, for HubSpot Professional.','<b>Are the 25 hours of chasing per person?</b> No: they are the whole team’s, mostly the Membership Coordinator’s.','<b>What is the Managing Director’s role?</b> They are also the Sales Lead and own renewals.','<b>Zapier or Make?</b> Zapier’s free plan was quickly exhausted; Make is optional at £9 a month.','<b>Which tools?</b> Notion manages the process, Claude drafts and Outlook sends (agreed on 10 November).','<b>Why were the seven memberships lost?</b> This remains open.']);
+
+const Y=[
+ {c:'1 / span 3',bg:'var(--sl)',fg:'var(--ink)',h:'Q1 call',t:'The Membership Coordinator schedules and the Head of Operations leads; priorities are confirmed.'},
+ {c:'4 / span 3',bg:'var(--lav)',fg:'var(--ink)',h:'Q2 email',t:'One or two tailored updates, with a question about the support needed.'},
+ {c:'7 / span 3',bg:'var(--sl)',fg:'var(--ink)',h:'Q3 call',t:'A mid-year review to surface concerns early.'},
+ {c:'10 / span 2',bg:'var(--lav)',fg:'var(--ink)',h:'Q4 call or email?',t:'The sources disagreed, so we asked the SME.'},
+ {c:'12 / span 1',bg:'var(--red)',fg:'var(--on)',h:'Renewal',t:'Led by the Managing Director at 90, 60 and 30 days, and in expiry week.'}];
+$('year').innerHTML=`<div class="yr">${Y.map(y=>`<div style="grid-column:${y.c};background:${y.bg};color:${y.fg}"><b>${y.h}</b>${y.t}</div>`).join('')}</div><p style="margin-top:12px;color:var(--mute);font-size:14px">Minimum rule: at least one meaningful touchpoint every quarter. If a call cannot be arranged, an email is sent instead. For at-risk members, the Head of Operations calls first and the Managing Director then takes over.</p>`;
+$('conf').innerHTML=li(['<b>Q4:</b> call or email? The playbook text and the cadence map differ.','<b>Touchpoint volume:</b> the playbook gives three different figures.','<b>Expiry-week reminder:</b> no owner is named, and two timings are given.','<b>Escalation direction:</b> from the Head of Operations to the Managing Director for at-risk members, but the reverse for renewal risk.','<b>Summary tool:</b> Beautiful.ai or Gamma?','<b>At-risk window:</b> 3–6 months, or two unanswered attempts?']);
+$('dec').innerHTML=li(['<b>Tools:</b> Notion manages, Claude drafts, Outlook sends.','<b>Four categories approved:</b> onboarding, quarterly touchpoints, chasers and disengagement, renewals.','<b>Chasers:</b> after five working days, again a week later, then escalation to the Head of Operations.','<b>Review:</b> a person checks every draft, at least initially.','<b>Missing details:</b> pause, alert a person and resume once resolved.','<b>Testing:</b> anonymised data only, sent to the SME’s own test address.']);
+$('ppl').innerHTML=[['Membership Coordinator','Monday review of touchpoints due; outreach, scheduling, chasers; logs everything in Notion'],['Head of Operations','Leads quarterly calls and renewal conversations; calls at-risk members first'],['Managing Director','Renewal emails and conversion from one month before renewal; all renewal and commercial decisions']].map(r=>`<tr><td data-l="Role"><b>${r[0]}</b></td><td data-l="Does">${r[1]}</td></tr>`).join('');
+
+$('done1').innerHTML=li(['Every due record produces one draft, with the correct template and details','Every incoming test email lands in the right category, matched to the right member','Invoices, payments, bank accounts and addresses are anonymised, and a person is alerted','A new-member email creates one Notion record; any change alerts a person']);
+$('done2').innerHTML=li(['Every record with missing core details pauses, with no draft','Records that are not due produce nothing','Nothing is sent without a person’s confirmation; every send is logged with a follow-up date','Where there is no reply, the first chaser goes after five working days and the second a week later, and the Head of Operations is then alerted']);
+$('six').innerHTML=[['What arrives?','Read statuses and dates in Notion, and incoming emails.'],['Sort into a category','Onboarding, quarterly, chaser or renewal.'],['Prepare the draft','The exact SME template, tailored.'],['Check and send','A person confirms; Outlook sends.'],['Log it in Notion','Date, type, template, follow-up date.'],['Reply or chase','Match replies; chase after 5 working days.']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+const WF=[
+ {k:'A',n:'Onboarding new members',st:'A new-member email, or a new Notion record with no history',ow:'Membership Coordinator oversees; Claude can create the record',en:'Onboarding marked complete, which starts the quarterly cycle',s:[
+  ['A1','Read and sort the email','Not a new member: sort into the right category, or flag'],
+  ['A2','Check for an existing record','Duplicate found: never create a second record'],
+  ['A3','Create the Notion record','Core details missing or wrong: pause and alert'],
+  ['A4','Prepare the onboarding pack','A person confirms before anything is sent'],
+  ['A5','Send and log','No reply in 5 working days: go to workflow C'],
+  ['A6','Complete onboarding','This is an update, so a person is alerted']]},
+ {k:'B',n:'Quarterly touchpoints',st:'A touchpoint marked Due Now, counted from Last Renewed or the onboarding date',ow:'Membership Coordinator schedules and sends; Head of Operations leads the calls',en:'Touchpoint logged and the next quarter set',s:[
+  ['B1','Weekly review, every Monday','Renewal date passed unconfirmed: pause, flag Head of Operations, go to D'],
+  ['B2','Decide the touchpoint','Contact asked for outside the cycle: flag the Head of Operations or Managing Director'],
+  ['B3','Prepare the email','Core detail missing or wrong: pause and alert'],
+  ['B4','Send and log within 2 working days','No reply in 5 working days: go to workflow C'],
+  ['B5','Book the call','Non-routine reply or value concern: pass to the Head of Operations'],
+  ['B6','Before the call','At-risk notes found: Head of Operations decides whether C applies'],
+  ['B7','After the call, logged within 24 hours','Renewal risk raised: flag the Head of Operations or Managing Director']]},
+ {k:'C',n:'Chasers and disengagement',st:'No reply 5 working days after any outreach, or a disengagement signal',ow:'Membership Coordinator, then Head of Operations, then Head of Operations and Managing Director',en:'The member re-engages, or the Head of Operations and Managing Director take it forward',s:[
+  ['C1','Spot the non-reply','Reply cannot be matched or is unclear: alert a person'],
+  ['C2','First chaser after 5 working days','Chaser not suitable: raise an alert instead'],
+  ['C3','Send and log','Reply logged: back to the original workflow'],
+  ['C4','Second chaser a week later','Still no reply: escalate to the Head of Operations'],
+  ['C5','Escalate to the Head of Operations','Always a person from here; a call is the next step'],
+  ['C6','Head of Operations calls','Contact has left: a person confirms the new contact'],
+  ['C7','Further escalation','Renewal or commercial decision: go to workflow D'],
+  ['C8','Member re-engages','Non-routine reply: pass to the Head of Operations']]},
+ {k:'D',n:'Renewals',st:'90, 60 and 30 days out, expiry week, 7 days after; or Active or Lapsed',ow:'Managing Director, with context from the Head of Operations and Membership Coordinator',en:'Status set to Active (back to Q1) or Lapsed with the reason',s:[
+  ['D1','90 days: light-touch heads-up','Whether renewals start with a person check: to confirm'],
+  ['D2','60 days: follow up or book the call','Still no response: go to workflow C'],
+  ['D3','30 days: check Q4, main renewal email','Q4 not done: Managing Director escalates to Head of Operations'],
+  ['D4','Expiry week: short reminder','Who sends it, and when: to confirm'],
+  ['D5','Close the renewal','Outcome unclear: ask the Managing Director before changing status'],
+  ['D6','Date passes with no confirmation','Pause touchpoints, follow up, alert Head of Operations']]}];
+let wi=0;
+$('wfb').innerHTML=WF.map((w,i)=>`<button type="button" id="wb${i}" data-i="${i}"><b>${w.k}</b>${w.n}</button>`).join('');
+function wf(i){wi=i;WF.forEach((_,k)=>$('wb'+k).setAttribute('aria-pressed',k===i));const w=WF[i];
+ $('wfm').innerHTML=`<div><b>Starts when</b>${w.st}</div><div><b>Owner</b>${w.ow}</div><div><b>Ends when</b>${w.en}</div>`;
+ $('wfs').innerHTML=w.s.map(x=>`<li><span class="id">${x[0]}</span><span>${x[1]}</span><span class="stop"><b>Stop or check:</b> ${x[2]}</span></li>`).join('')}
+$('wfb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)wf(+b.dataset.i)});
+wf(0);
+$('aih').innerHTML=li(['Spotting which members are due, and in which category','Reading and sorting incoming emails, anonymising sensitive details with an alert','Matching each member to the exact SME template and tailoring it','Checking for missing details, then pausing and alerting','Creating new records and logging sends, alerting a person to any change','Drafting the first and second chasers']);
+$('pmd').innerHTML=li(['Confirm drafts before they reach a member, at least at first','Handle escalations and call at-risk members (Head of Operations)','Lead renewal decisions (Managing Director, with Head of Operations)','Handle non-routine replies, value or cost concerns and sensitive alerts','Confirm contact or status changes (Membership Coordinator)','Approve any change of tools or spend (Managing Director)']);
+
+const TAL=[['Supported',186],['Needs client confirmation',53],['Sensitive',32],['Assumption',18]];
+$('tal').innerHTML=TAL.map(t=>`<div><span>${t[0]}</span><i style="width:${(t[1]/186*100).toFixed(1)}%"></i><b>${t[1]}</b></div>`).join('');
+const SEC=[
+ ['What is this rule set for?','The business process: a Notion trigger starts it, Claude drafts from the exact SME template, a person checks, Outlook sends from the membership inbox, and the send is logged in Notion.','In the trial, Claude performs the first step only: it suggests one Results Sheet row and fills the template as a draft. It does not send, schedule, reply, or create or change records.','Templates now exist in Notion (received 17 Nov). The Head of Operations’ title differs between the templates and the scope, so it goes to the SME.'],
+ ['In-scope rule','What counts: a new member, a quarterly touchpoint marked Due Now, no reply after 5 working days, a disengagement signal, renewal at 90 and 60 days, expiry week, 7 days after expiry, or a status set to Active or Lapsed.','Quarters run from each member’s Last Renewed date, not the calendar year. Email goes out only from the shared membership inbox.','Partner onboarding goes to a person. Replies are matched to the last template sent (an assumption). Where a template’s own timing differs, the rule set wins and the difference is flagged.'],
+ ['Out-of-scope rule','Marketing emails, event communications, invoicing and payments, renewal decisions, value or cost concerns, and any send without the agreed human check.','Out-of-scope items go to a named destination where the SME supplied one, such as events to the next phase or renewal decisions to the Managing Director.','The workflow never changes template wording, never picks the post-meeting follow-up, and notes only the name and type of an attachment.'],
+ ['Category rules','Four categories approved by the Head of Operations: A Onboarding, B Quarterly touchpoint, C Chaser or disengagement, D Renewal. Anything else, including Pending, gets no category and goes to a person.','Each category lists its signals and what it must not be confused with: for example, the 30-day renewal check is not the Q4 touchpoint.','Every category now names its exact template, and the gaps: no renewal templates in Notion yet, and Q4 and partner onboarding always go to a person.'],
+ ['Priority and decision rules','The SME has no High / Medium / Low scale, so the workflow does not rank members. It follows date triggers and a fixed ladder of outcomes, from “Stopped – restricted” down to “draft ready for review”.','Timings come from the client: same day for a lapse, 24 hours to log a call, 2 working days for a touchpoint, 5 working days then a week for chasers.','At-risk notes and RAG status moved to “must not influence”: they are the Head of Operations’ judgements. Whether bank holidays count as working days goes to the SME.'],
+ ['Missing or unclear information','Missing information is a flag, not an invitation to assume. Name, organisation, email, dates, owner and renewal fee are never guessed, because the SME has had wrong names in its data.','If anything core is missing: pause, do not draft, alert a team member, and resume once it is fixed.','A missing template pauses the row: never borrow another or write the email. A bracketed placeholder other than name or organisation also pauses it.'],
+ ['Exceptions and stop rules','22 situations, each with what happened, what the workflow does, what it must not do, and who takes over, from sensitive details in an email to live data appearing during testing.','Two unanswered attempts: no more automatic emails, the Head of Operations calls. Renewal date passed: pause touchpoints and alert the Head of Operations. Value or cost concern: never answered by the workflow.','Seven new situations: template not supplied, template issue, Q1 check-in too early, partner onboarding, post-meeting follow-up, restricted fields in the export, and attachments.'],
+ ['Human decision points','Two columns: what the AI may suggest, and what a person must decide. Claude suggests who is due, the category, the template and the draft; people confirm, change, reject or escalate.','Responsibility changes hands at fixed points: draft ready, sensitive details found, any record change, missing details, two attempts, and every renewal.','Template issues found in a draft are a person’s call: send it as it is, or update the template in Notion.'],
+ ['Results and recording rules','What Claude suggested (columns A–R) stays separate from what a person decided (columns S–AH). Readable sensitive details never reach Notion or the sheet.','AI status is only Suggested, Needs a person or Stopped – restricted. It never says a row is final or sent.','The sheet identifies a member by Notion record reference only. Row references use SME-###, a team convention for the SME to accept.'],
+ ['Access boundaries','The workflow sees only what it needs: stage, dates, owner, status, the touchpoint log and the templates. Contact details and fees wait for UK GDPR and PECR confirmation.','Restricted: readable sensitive email details, call notes and transcripts, at-risk notes and RAG, payment data, and live data on any personal account.','Live or identifiable data before the test area and confidentiality agreement are in place stops the row as “Stopped – restricted”.'],
+ ['Needs client confirmation','Every gap is recorded rather than filled: 31 questions, each with why it matters and exactly what the SME needs to confirm.','The biggest: whether inbound sorting and record creation are in scope, when review can move to automatic sending, the chaser count, and test readiness.','Seven new questions: partner onboarding, the Head of Operations’ title, template fixes, template timing vs the rule set, bank holidays, sheet conventions, and keeping restricted fields out of the export.']];
+let si=0;
+$('secs').innerHTML=SEC.map((x,i)=>`<button type="button" id="sb${i}" data-i="${i}" title="${x[0]}" aria-label="Section ${i+1}: ${x[0]}">${i+1}</button>`).join('');
+function sec(i){si=i;SEC.forEach((_,k)=>$('sb'+k).setAttribute('aria-pressed',k===i));const x=SEC[i];
+ $('sec').innerHTML=`<div><div class="tag">Section ${i+1} of 11</div><h4>${x[0]}</h4><p>${x[1]}</p><p style="margin:0">${x[2]}</p></div><div><div class="tag">Changed in v0.4</div><p style="margin:0">${x[3]}</p></div>`}
+$('secs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sec(+b.dataset.i)});
+$('secs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=(si+(e.key==='ArrowRight'?1:SEC.length-1))%SEC.length;sec(n);$('sb'+n).focus()});
+sec(0);
+$('tpl').innerHTML=[
+ ['Drafted by the workflow','Only the first-name and organisation placeholders are filled.',['New Member Onboarding','Q1 – Renewal check-in, only after the Managing Director’s renewal email is logged','Q1 Follow-up 1 and Follow-up 2','Q2 – Email check-in','Q2 – Email check-in with meeting request, when Q1 went unanswered','Q3 – Membership check-in and Q3 Follow-up 1']],
+ ['Always a person','Suggested or flagged, never chosen by the workflow alone.',['Q4 – Email check-in: checked against the Managing Director’s renewal outreach','Partner Onboarding: not an approved category','Post-meeting follow-up: needs call notes, marked “Needs updating”','Issues found: past event dates in the Q2 templates, “Phoenix” in a Q1 subject line, no subject in Q3 Follow-up 1']],
+ ['Not supplied yet: the row pauses','The workflow never writes these emails itself.',['All nine renewal templates (in the Playbook, not yet in Notion)','Disengagement','A Q1 template for new members','Chasers for onboarding, Q2 and Q4, and a second Q3 chaser']]
+].map(c=>`<div><h4>${c[0]}</h4><p>${c[1]}</p><ul>${c[2].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+$('in').innerHTML=li(['<b>Arrives:</b> every incoming membership email, and members whose trigger is reached in Notion','<b>Read and sort:</b> into onboarding, quarterly touchpoint, chaser or disengagement, or renewal, matched to member and owner','<b>Anonymise and alert:</b> invoices, payments, bank details and addresses, with a link to the original email','<b>Suggest:</b> a draft from the exact SME template stored in Notion','<b>Flag:</b> pause when core details are missing or wrong, or no category fits','<b>Check:</b> a person confirms every draft; rejected drafts are revised','<b>Record:</b> create records, log sends and replies, and send chasers after five working days and again a week later']);
+$('out').innerHTML=li(['Marketing emails and HubSpot campaigns','Event communications, which are the next phase','Invoicing and payments','Storing or passing on sensitive details in readable form','Sending anything without the agreed human check','Renewal decisions, value or cost concerns, or replacing the Head of Operations’ call','Changing Notion records without alerting a person','HubSpot logging, Slack posts, ChatGPT, a dashboard or a new CRM']);
+$('stops').innerHTML=[['Sensitive information','Invoices, payments, bank details, addresses. Anonymised, never copied.'],['Missing details','Including no matching category or an unmatched reply.'],['Wrong details','Including duplicates and contact changes.'],['Two unanswered attempts','No third automatic email, ever.'],['Any escalation','Value or cost concern, contact left, renewal date passed, non-routine reply.']].map(s=>`<li><b>${s[0]}:</b> ${s[1]}</li>`).join('');
+$('sheet').innerHTML=[[18,'var(--sl)','var(--ink)','A–R Claude suggests'],[16,'var(--red)','var(--on)','S–AH people decide']].map(s=>`<div style="flex:${s[0]};background:${s[1]};color:${s[2]};display:flex;align-items:center;padding:0 8px;overflow:hidden;white-space:nowrap">${s[3]}</div>`).join('');
+$('sheetk').innerHTML=['<span><b>A–R, 18 AI fields:</b> Row Ref, date detected, trigger, category, touchpoint quarter, member reference, relationship owner, suggested template, draft, missing or wrong details, sensitive details, possible reply to, record action, chaser attempt, next step, AI status and reason for a person.</span>','<span><b>S–AH, people only:</b> reviewer, decision (Confirm, Change, Reject, Escalate), reason, who it was escalated to, alerts reviewed, dates confirmed and sent, status, owner and RAG changes, draft and email links.</span>','<span><b>Kept safe:</b> members are identified by Notion record reference only, never by name or email. AI status is only Suggested, Needs a person or Stopped – restricted, and never says a row is final or sent.</span>'].join('');
+$('ver').innerHTML=li(['<b>11 Nov · Workbook v2–v4.</b> Four workflows: onboarding, quarterly, chasing, renewals.','<b>12 Nov · v5.</b> Inbound sorting, anonymising and record creation brought into scope.','<b>14–18 Nov · Claude Skill.</b> The rules packaged as a Skill that returns the 18 AI fields; human columns locked.','<b>17 Nov · Templates received.</b> The client’s Notion template set mapped to each step.','<b>9 Dec · Rule Set v0.4.</b> 16 pages: templates mapped, seven new stop rules, at-risk notes and RAG ruled out, seven new client questions.']);
+$('test').innerHTML=li(['Fictional, anonymised records in a Notion test area','Test emails only to the SME’s own address','The Skill stops the whole batch if it sees live data','Every row checked: 18 AI fields, allowed values only','AI status can never say a row is final or sent']);
+
+$('tl').innerHTML=[
+ ['17 and 20 Nov','Test runs on 15 fictional member records and 25 test emails, recorded in the Results Sheets.'],
+ ['Skill v0.8','Prepared for 31 test member records in the Notion staging area. Drafts were held where templates had problems, such as the fixed “Phoenix” name.'],
+ ['1 Dec · v1.0 demo','A test new-member email was picked up, and the onboarding template was completed, sent and received. The workflow was accepted.'],
+ ['Skill v2.0','Run on 22 fictional members, partners and prospects and about 35 test emails, by hand and on the twice-daily schedule, each run checked against the expected result.']
+].map(x=>`<li><time>${x[0]}</time><p>${x[1]}</p></li>`).join('');
+$('run1').innerHTML=li(['<b>Inbox:</b> new emails are logged against the right member, matched by thread, Member ID or sender. Unmatched emails go to a person; out-of-office replies, newsletters and sales emails are logged and ignored.','<b>Who to check:</b> every member record. Lapsed and renewal-confirmed members are only logged or flagged; possible duplicates get no email.','<b>What is due:</b> the member’s track (new, renewing or partner) and the email due in their year. Quarterly emails pause if the renewal date has passed without confirmation.','<b>Check:</b> no email is created if the template is missing, has no subject or sign-off, names another organisation, or the member’s details are missing or contradict each other.','<b>Prepare:</b> the template is used exactly as written and saved as an Outlook draft with its “Before sending” checks; past events, out-of-season wording and attachments are flagged.']);
+$('run2').innerHTML=li(['<b>Status:</b> any reason from any step means the email needs a person.','<b>Sending:</b> only in “Send when clean” mode, only for templates marked Auto-send allowed, and only with nothing flagged.','<b>Alerts:</b> the Head of Operations when a stage’s follow-ups get no reply, the Managing Director when a renewal reminder is due, the Membership Coordinator for everything else. Alerts never include email bodies.','<b>Log and summary:</b> one Email Log row per new action, and a run summary whenever something new has happened.']);
+$('yr2').innerHTML=[['Month 0, new','New Member Onboarding, booking a 30-minute onboarding call'],['Month 0, renewing','Q1 Renewal check-in, sent only once the Managing Director’s renewal email is logged'],['Month 3 (Q2)','Q2 Email check-in, or the version with a meeting request if Q1 got no response'],['Month 6 (Q3)','Q3 Membership check-in, the second call of the year'],['Month 8 (Q4)','Q4 Email check-in, checked by a person against the renewal outreach'],['End of year','Renewal, led by the Managing Director']].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+$('ladder').innerHTML=['No reply in 5 working days: Follow-up 1','A week later: Follow-up 2','Head of Operations alerted','Phone call, logged in Notion','No answer: “call follow up” email','The team decides next steps'].map((x,i)=>`<li class="${i>1?'p':''}">${x}</li>`).join('');
+const MD=[
+ ['Every email is saved as an Outlook draft for a person to check: Confirm, Change, Reject or Escalate.','Rejected drafts are revised and checked again; sensitive or non-routine drafts go to the Head of Operations.','A testing mode can send every member email to a team test inbox instead of the member.'],
+ ['An email is sent only if its template has “Auto-send allowed” ticked and nothing at all is flagged.','Prospect introductions and renewal emails are never sent automatically, and a failed send is never retried.','Which templates move to sending without a check is still for the SME to decide, one at a time as they are tidied.']];
+function mode(i){[0,1].forEach(k=>$('m'+k).setAttribute('aria-pressed',k===i));$('modeout').innerHTML=MD[i].map(x=>`<p>${x}</p>`).join('')}
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mode(+b.dataset.i)});
+mode(0);
+$('setup').innerHTML=li(['Confirm Claude can draft and send from the membership mailbox','Leave the run mode on “Drafts only”','Decide whether to use testing mode','Link the Notion Members, Template settings and Email Log databases','Add alert addresses for the three roles, and Slack if wanted','Add Christmas closure dates; working days exclude bank holidays in England and Wales','Check the Notion field names match the skill’s']);
+$('guard').innerHTML=li(['Change a member’s status, contact details, call fields or dates','Edit a template, or invent dates, links or benefits','Copy an email body into Notion, or quote sensitive personal information: it stops instead','Prepare the bespoke Q4 touchpoint, post-meeting emails or renewal reminders','Decide renewals, pricing, cancellations, complaints or escalations','Use at-risk notes or RAG status: those judgements stay with the Head of Operations']);
+$('own').innerHTML=li(['<b>Membership Coordinator:</b> receives replies and alerts, records call bookings, reviews any change to a Notion record.','<b>Head of Operations:</b> two check-in calls a year with each member; calls anyone who has not replied after the chasers; handles sensitive and non-routine drafts.','<b>Managing Director:</b> leads renewal conversations; involved after chasing when the team decides.','<b>Twice-daily run:</b> the owner at the SME is still to be confirmed.']);
+$('getr').innerHTML=[
+ ['Tested and ready',['v1.0 demonstrated and accepted on 1 December','New emails read and logged in Notion','Onboarding template filled and sent','Held drafts emailed for review; results recorded in the Results Sheets']],
+ ['Still to complete',['v2 refinements: keyword capture, chases counted across the whole year, fewer log columns','A short v2 demo','Template tidy-up: about ten end “Warm regards” without a title; some mention the 2026 Autumn Programme or need attachments','The SME testing the skill in its own Outlook, Notion and HubSpot']],
+ ['Client to agree',['Which emails send without a check','That reading incoming email is part of the workflow','Who owns the twice-daily run, and which Claude business plan','Data protection, access and the confidentiality agreement before live emails']]
+].map(c=>`<div><h4>${c[0]}</h4><ul>${c[1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+$('cost').innerHTML=[['Claude business plan','Which plan the SME uses. A business plan is needed because member data is involved.'],['Make.com, about £9 a month','Only if a direct connection fails. The skill as built does not need it: it uses Claude’s own Outlook and Notion connectors.'],['HubSpot','Confirm the current Marketing Starter plan is enough for storing attachments. No upgrade planned.'],['Team time','Who owns the twice-daily run, and time to review held drafts and tidy templates. Not yet measured.']].map(r=>`<tr><td data-l="Cost"><b>${r[0]}</b></td><td data-l="Confirm">${r[1]}</td></tr>`).join('');
+$('alt').innerHTML=li(['<b>Make.com as the hub</b>, with fixed steps and ChatGPT drafting. The SME is moving from ChatGPT to Claude; Make stays an option if a connection fails.','<b>A chat assistant</b> the team would use on demand. It would still depend on someone remembering.','<b>A new CRM or HubSpot Professional</b> at about £700 a month. Members already live in Notion, and the SME does not wish to pay twice.','<b>Zapier.</b> Simple steps and a 100-task free limit did not suit a multi-step workflow.']);
+$('nextsteps').innerHTML=li(['Refine into v2 and send an updated diagram and progress note. Owner: project team.','Demo v2 on a short call. Owner: project team.','Review the templates for sign-offs, titles, out-of-date information and attachments. Owner: Head of Operations or Membership Coordinator.','Hand over the package: the skill, documentation and this portfolio, week of 7 December. Owner: project team.','Test the skill in the SME’s own tools once decisions are confirmed in writing. Owner: Head of Operations.']);
+$('next').innerHTML=li(['Move more templates to sending without a check, one at a time, as they are tidied','Let Claude read the member tracker for risk context','Add Q4, disengagement and the full renewal sequence as their templates are confirmed','A dashboard giving one view of member engagement, the stretch goal from discovery','Event communications, set aside for a later phase']);
+const TD=['Which emails are sent without a person checking first','That reading incoming emails is part of the workflow','What “renewal email” covers, and whether the Managing Director checks it','Who owns the twice-daily run','Which Claude business plan to use','Data protection, access and the confidentiality agreement before live emails','Q4: call or email','The partner onboarding trigger, and whether partners get follow-ups','Christmas closure dates; bank holidays not counted as working days','Whether Q3 needs a second follow-up before the Head of Operations is alerted','Whether HubSpot holds contact details or opt-outs the skill should check','Template fixes in Notion: past events, “Phoenix”, a missing subject line'];
+let done={};try{done=JSON.parse(localStorage.getItem('cx-todo2')||'{}')}catch(e){}
+$('todo').innerHTML=TD.map((t,i)=>`<li><label class="chk${done[i]?' done':''}"><input type="checkbox" id="td${i}" data-i="${i}"${done[i]?' checked':''}><span>${t}</span></label></li>`).join('');
+$('todo').addEventListener('change',e=>{const i=e.target.dataset.i;done[i]=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked);try{localStorage.setItem('cx-todo2',JSON.stringify(done))}catch(x){}});
+
+const ids=['discover','design','building','handover'];
+function openMore(on){$('moreall').hidden=!on;$('morebtn').setAttribute('aria-expanded',on);$('morebtn').firstChild.textContent=on?'Show less ':'Learn more '}
+function show(){const h=location.hash.slice(1);const id=ids.includes(h)?h:'discover';if(ids.includes(h))openMore(true);ids.forEach(c=>{$(c).hidden=c!==id;$('t-'+c).setAttribute('aria-selected',c===id)})}
+addEventListener('hashchange',()=>{show();if(!$('moreall').hidden)$('tabs').scrollIntoView({block:'start'})});
+$('morebtn').addEventListener('click',()=>{const on=$('moreall').hidden;openMore(on);if(on){$('tabs').scrollIntoView({block:'start'})}else{if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);$('sumh').scrollIntoView({block:'start'})}});
+show();
+}
+</script>
+</body>
+</html>
